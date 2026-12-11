@@ -6,71 +6,155 @@
 <title>岩坎恩 · AIGC 作品集《一只狮的归来》</title>
 <style>
 * { margin:0; padding:0; box-sizing:border-box; }
-body { font-family:"PingFang SC","Microsoft YaHei",sans-serif; color:#1a1a1a; background:#f7f5f0; line-height:1.6; }
-.wrap { max-width:860px; margin:0 auto; padding:32px 20px 48px; }
-header { text-align:center; margin-bottom:28px; }
-header h1 { font-size:28px; letter-spacing:2px; }
-header p { color:#666; font-size:14px; margin-top:6px; }
-.tag { display:inline-block; background:#1e3a5f; color:#fff; font-size:12px; padding:3px 12px; border-radius:20px; margin-top:10px; letter-spacing:1px; }
-section { background:#fff; border-radius:12px; padding:24px; margin-bottom:24px; box-shadow:0 2px 12px rgba(0,0,0,.06); }
-h2 { font-size:20px; margin-bottom:4px; }
-h2 span { font-size:13px; color:#888; font-weight:400; margin-left:8px; }
-.meta { font-size:13px; color:#888; margin-bottom:14px; }
-video { width:100%; border-radius:8px; background:#000; display:block; }
-h3 { font-size:15px; margin:18px 0 6px; color:#1e3a5f; }
-p, li { font-size:14px; }
-ul { padding-left:20px; }
-li { margin-bottom:4px; }
-.quote { background:#f7f5f0; border-left:3px solid #c8a24a; padding:10px 14px; margin-top:14px; font-size:14px; }
-footer { text-align:center; color:#999; font-size:12px; }
+body { font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif; color:#17171a; background:#f6f6f4; line-height:1.6; }
+.wrap { max-width:1080px; margin:0 auto; padding:0 20px 40px; }
+.topbar { display:flex; justify-content:space-between; align-items:baseline; padding:18px 0 14px; border-bottom:1px solid #dededa; }
+.topbar .l { font-size:15px; font-weight:700; letter-spacing:.14em; }
+.topbar .l i { color:#b3231b; font-style:normal; }
+.topbar .r { font-size:13px; color:#5d5d64; text-align:right; }
+.head { padding:44px 0 26px; }
+.kicker { font-size:13px; font-weight:600; letter-spacing:.22em; color:#b3231b; }
+h1 { font-family:"Songti SC","STSong",serif; font-weight:900; font-size:clamp(38px,7vw,68px); line-height:1.15; margin-top:10px; }
+.sub { font-size:16px; color:#5d5d64; max-width:640px; margin-top:12px; }
+.ep-nav { margin:18px 0 22px; display:flex; gap:12px; flex-wrap:wrap; }
+.ep-nav a { display:inline-block; background:#fff; border:1px solid #dededa; border-radius:999px; padding:7px 16px; font-size:14px; color:#17171a; text-decoration:none; }
+.ep-nav a b { color:#b3231b; }
+.player { aspect-ratio:16/9; border-radius:14px; background:#131214; box-shadow:0 18px 44px rgba(0,0,0,.22); overflow:hidden; }
+.player video { width:100%; height:100%; display:block; }
+.ep-title { display:flex; justify-content:space-between; align-items:baseline; margin-top:12px; flex-wrap:wrap; gap:8px; }
+.ep-title b { font-family:"Songti SC","STSong",serif; font-weight:900; font-size:18px; }
+.ep-title span { font-size:14px; color:#5d5d64; }
+h3 { font-size:15px; font-weight:700; letter-spacing:.18em; margin:26px 0 10px; }
+h3 b { color:#b3231b; }
+.logline { font-family:"Songti SC","STSong",serif; font-weight:600; font-size:clamp(19px,3vw,25px); line-height:1.65; max-width:820px; }
+.logline b { color:#b3231b; font-weight:900; }
+.threads { display:grid; grid-template-columns:1fr 1fr; gap:24px 56px; margin-top:20px; }
+.threads h4, .closing h4, .about h4 { font-size:14px; font-weight:700; letter-spacing:.14em; margin-bottom:8px; }
+.threads p, .threads li, .closing p, .about p { font-size:15.5px; color:#5d5d64; }
+.threads b, .closing b { color:#17171a; }
+.threads ul, .beats ul { list-style:none; }
+.threads li { margin-bottom:6px; }
+.roster { background:#fff; border:1px solid #dededa; border-radius:10px; padding:10px 16px; margin-top:18px; font-size:14px; display:flex; gap:14px; flex-wrap:wrap; align-items:center; }
+.roster b { font-weight:700; }
+.roster s { color:#b3231b; }
+.people { margin-top:20px; }
+.person { display:grid; grid-template-columns:150px 1fr; gap:36px; padding:16px 0; border-bottom:1px solid #dededa; }
+.person .name { font-family:"Songti SC","STSong",serif; font-weight:900; font-size:21px; }
+.person .role { font-size:13px; color:#a97c1f; margin-top:4px; }
+.person p { font-size:15.5px; color:#5d5d64; }
+.person blockquote { font-family:"Songti SC","STSong",serif; font-weight:600; font-size:17px; color:#17171a; margin-top:8px; }
+.person blockquote::before, .person blockquote::after { color:#b3231b; }
+.closing { display:grid; grid-template-columns:1.5fr 1fr; gap:56px; margin-top:20px; }
+.final-line { text-align:center; border-top:1px solid #dededa; padding:30px 0 6px; margin-top:26px; font-family:"Songti SC","STSong",serif; font-weight:900; font-size:clamp(20px,3.6vw,30px); line-height:1.5; }
+.final-line b { color:#b3231b; }
+.episode-block { border-top:1px solid #dededa; margin-top:56px; padding-top:28px; }
+.episode-block .kicker2 { font-size:13px; font-weight:600; letter-spacing:.22em; color:#b3231b; }
+.episode-block h2 { font-family:"Songti SC","STSong",serif; font-weight:900; font-size:clamp(30px,5vw,44px); margin:8px 0 18px; }
+.steps { display:grid; grid-template-columns:repeat(4,1fr); gap:24px; margin-top:16px; }
+.step .big { font-family:"Songti SC","STSong",serif; font-weight:900; font-size:40px; color:#b3231b; }
+.step h5 { font-size:14px; margin:4px 0; }
+.step p { font-size:14px; color:#5d5d64; }
+.step blockquote { font-family:"Songti SC","STSong",serif; font-size:15px; color:#b3231b; margin-top:6px; }
+.beats { margin-top:20px; }
+.beats li { display:grid; grid-template-columns:52px 1fr; gap:8px; padding:14px 0; border-bottom:1px solid #dededa; }
+.beats .n { font-family:"Songti SC","STSong",serif; font-weight:900; font-size:22px; color:#a97c1f; }
+.beats p { font-size:15.5px; color:#5d5d64; }
+.beats b { color:#17171a; }
+.about { display:grid; grid-template-columns:1.5fr 1fr; gap:56px; border-top:1px solid #dededa; margin-top:40px; padding:40px 0 30px; }
+.about dl div { display:flex; justify-content:space-between; padding:8px 0; border-bottom:1px solid #dededa; font-size:14px; }
+.about dt { color:#5d5d64; }
+.about dd { font-weight:600; }
+footer { display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; border-top:1px solid #dededa; padding-top:16px; font-size:13px; color:#5d5d64; }
+@media (max-width:720px) {
+  .threads, .closing, .about { grid-template-columns:1fr; }
+  .person { grid-template-columns:1fr; gap:6px; }
+  .steps { grid-template-columns:1fr 1fr; }
+  .beats li { grid-template-columns:36px 1fr; }
+}
+@media (prefers-color-scheme: dark) {
+  body { background:#0e0e10; color:#f2f1ec; }
+  .topbar .r, .sub, .ep-title span, .threads p, .closing p, .about p, .person p, .beats p { color:#a7a7ad; }
+  .ep-nav a, .roster { background:#17171a; border-color:#2b2b2f; color:#f2f1ec; }
+  .kicker, .ep-nav a b, .logline b, .final-line b, .step .big { color:#e05248; }
+  .person .role, .beats .n { color:#d3a94e; }
+  .topbar, .final-line, .episode-block, .about, footer, .person, .beats li, .about dl div { border-color:#2b2b2f; }
+}
 </style>
 </head>
 <body>
 <div class="wrap">
-<header>
+<div class="topbar"><span class="l">KANE <i>·</i> AIGC 作品集</span><span class="r">AI 短剧 / AIGC 视频制作</span></div>
+<div class="head">
+<div class="kicker">AIGC 短剧 · 共三集</div>
 <h1>《一只狮的归来》</h1>
-<p>岩坎恩 · AIGC 视频毕业设计 · 传播与策划</p>
-<span class="tag">AIGC 作品集 · 共三集</span>
-</header>
-
-<section>
-<h2>第一集《举不动》<span>21 镜 · 3 分 11 秒</span></h2>
-<p class="meta">庆典要舞狮，阿醒被族老点名顶上，扛着名单去找散掉的三个人。</p>
-<video controls preload="metadata" poster="episode-01-poster.jpg" src="episode-01.mp4"></video>
-<h3>故事梗概</h3>
-<p>族老贴告示、点名阿醒顶上，塞给他一张名单，四个人：阿醒、阿喆、小满、爷爷（爷爷已被红笔划掉）。阿醒抱着没点睛的狮头，一个接一个去找人，可人没齐，狮也裂了。</p>
-<h3>暗线：人心散了</h3>
-<ul>
-<li><b>阿喆</b>（家具厂工友）：三年前采青摔伤、缝七针，队散了。他以为是自己的错：“你以为我不想舞？我是不敢。”</li>
-<li><b>小满</b>（写字楼白领）：当年是鼓手，鼓一乱人就乱。她早不打鼓了，手机闹钟名字还叫“鼓”，却不敢按掉：“害你们散的人，也是我。”</li>
-<li><b>黄伯</b>（扎作铺老匠人）：点破主题——“你要找的，是人。”又发现狮头右眉裂了：“你天天举它，它早撑不住了。人也一样。”</li>
-</ul>
-<p class="quote">人没齐，狮也裂了。可狮头裂了能补，人散了，也能补回来吗？</p>
-<p style="margin-top:10px;font-size:13px;color:#888;">声音设计：全片没有一声真正的鼓，只有小满手机里那段断续的旧录音，是全片唯一的鼓点，也是“散”的声音。</p>
-</section>
-
-<section>
-<h2>第二集《补得回》<span>3 分 31 秒</span></h2>
-<p class="meta">狮头裂了要补，散了的人也要补——阿醒跟着黄伯学修狮头，四道工序，一步补回一个人。</p>
-<video controls preload="metadata" poster="episode-02-poster.jpg" src="episode-02.mp4"></video>
-<h3>主线：修狮头四道工序</h3>
-<ul>
-<li><b>扎（接骨）：</b>挑开旧纱纸、剖新竹、接竹骨——“先看清坏在哪，再动手”</li>
-<li><b>扑（上纸）：</b>米浆糊上三层纱纸——“一层纸一层命，三层才有呼吸”</li>
-<li><b>写（上色）：</b>铅笔起稿、朱红上色、金线压边——“补过的不用藏”</li>
-<li><b>装（配件）：</b>贴白绒毛、系铜铃、嵌圆镜——狮头一点点“活”过来</li>
-</ul>
-<h3>暗线：补人</h3>
-<ul>
-<li><b>阿喆回来：</b>他扛着青竹来，嘴上说“不是给你留的”，却被黄伯一句“扎狮要两个人”留下，亲手架住狮头——他当年是狮尾。</li>
-<li><b>真相说开：</b>黄伯道破三年前，采青摔伤、缝七针，队伍散了是因为“没人敢先开口”。</li>
-<li><b>小满回来：</b>她把旧鼓槌还回来，“鼓我留着，鼓槌给你，点睛那天至少有这个”。</li>
-<li><b>爷爷的遗憾：</b>狮补好了，眼睛空着，黄伯按住阿醒的手——“眼睛不能我点，你自己点，等你想明白为什么非得举它不可”。</li>
-</ul>
-<p class="quote">狮补好了，眼睛还差一个人去点。鼓的进度：前半缺席，阿喆小满回来时各带回“半拍鼓”，结尾仍差一记没合上——合上留给第三集《合起来》。</p>
-</section>
-
-<footer>岩坎恩 · 东莞职业技术学院 传播与策划 · 2027 届<br>打开方式：解压后双击 index.html 即可观看，无需联网</footer>
+<p class="sub">庆典将至，舞狮队却早已散了。阿醒抱着没点睛的狮头，去把散掉的人一个一个找回来。</p>
+<div class="ep-nav"><a href="#episode-1">第一集<b>《举不动》</b></a><a href="#episode-2">第二集<b>《补得回》</b></a></div>
 </div>
+
+<section id="episode-1">
+<div class="player"><video controls playsinline preload="metadata" poster="episode-01-poster.jpg" src="episode-01.mp4"></video></div>
+<div class="ep-title"><b>第一集《举不动》</b><span>21 镜 · 片长 3 分 11 秒</span></div>
+<h3>本集梗概 <b>《举不动》</b></h3>
+<p class="logline">庆典要舞狮，阿醒被族老点名顶上，扛着名单去找散掉的三个人——阿喆、小满一个都不肯回来，最后连狮头都裂了，<b>人没齐，狮也裂了。</b></p>
+<div class="threads">
+<div><h4>明线 · 凑齐一支舞狮队</h4><p>族老贴告示、点名阿醒顶上，塞给他一张名单。阿醒抱着没点睛的狮头，一个接一个去找人。</p></div>
+<div><h4>暗线 · 人心散了</h4><p>每个人背后都有一道没愈合的伤口，队散了，人也散了。</p></div>
+</div>
+<div class="roster"><b>名单</b><span>阿醒</span><span>阿喆</span><span>小满</span><span><s>爷爷</s></span><span>爷爷已被红笔划掉</span></div>
+<div class="people">
+<div class="person"><div><div class="name">阿喆</div><div class="role">家具厂工友</div></div><p>三年前采青摔伤、缝七针，队散了。他以为是自己的错，对阿醒翻脸。<blockquote>“你以为我不想舞？我是不敢。”</blockquote></p></div>
+<div class="person"><div><div class="name">小满</div><div class="role">写字楼白领</div></div><p>当年是鼓手，鼓一乱人就乱。她早不打鼓了，手机闹钟名字还叫“鼓”，却不敢按掉，最后也没接阿醒递来的名单。<blockquote>“害你们散的人，也是我。”</blockquote></p></div>
+<div class="person"><div><div class="name">黄伯</div><div class="role">扎作铺老匠人</div></div><p>点破主题，又发现狮头右眉裂了。<blockquote>“你要找的，是人。”</blockquote><blockquote>“你天天举它，它早撑不住了。人也一样。”</blockquote></p></div>
+</div>
+<div class="closing">
+<div><h4>结尾</h4><p>人没齐，狮也裂了。阿醒抱着裂了的狮头走回家，族老问他“人找齐了吗”，他闷声“嗯”了一下没停。供桌上，狮头裂口显形，旁边摊着那张划掉“爷爷”的名单。</p></div>
+<div><h4>声音 · 没有鼓</h4><p>全片没有一声真正的鼓——只有小满手机里那段断续的旧录音，节奏熟悉，是全片唯一的鼓点，也是“散”的声音。</p></div>
+</div>
+<p class="final-line">人没齐，狮也裂了。<br><b>可狮头裂了能补，人散了，也能补回来吗？</b></p>
+</section>
+
+<section id="episode-2" class="episode-block">
+<div class="kicker2">第二集</div>
+<h2>《补得回》</h2>
+<div class="player"><video controls playsinline preload="metadata" poster="episode-02-poster.jpg" src="episode-02.mp4"></video></div>
+<div class="ep-title"><b>第二集《补得回》</b><span>片长 3 分 31 秒</span></div>
+<h3>本集梗概 <b>《补得回》</b></h3>
+<p class="logline">狮头裂了要补，散了的人也要补——阿醒跟着黄伯学修狮头，四道工序，一步补回一个人，最后狮补好了，<b>只差眼睛空着，等他自己去点。</b></p>
+<h4 style="margin-top:20px">主线 · 修狮头四道工序</h4>
+<div class="steps">
+<div class="step"><div class="big">扎</div><h5>接骨</h5><p>挑开旧纱纸、剖新竹、接竹骨。</p><blockquote>“先看清坏在哪，再动手”</blockquote></div>
+<div class="step"><div class="big">扑</div><h5>上纸</h5><p>米浆糊上三层纱纸。</p><blockquote>“一层纸一层命，三层才有呼吸”</blockquote></div>
+<div class="step"><div class="big">写</div><h5>上色</h5><p>铅笔起稿、朱红上色、金线压边。</p><blockquote>“补过的不用藏”</blockquote></div>
+<div class="step"><div class="big">装</div><h5>配件</h5><p>贴白绒毛、系铜铃、嵌圆镜，狮头一点点“活”过来。</p></div>
+</div>
+<h4 style="margin-top:20px">暗线 · 补人</h4>
+<ul class="beats">
+<li><span class="n">一</span><p><b>阿喆回来：</b>他扛着青竹来，嘴上说“不是给你留的”，却被黄伯一句“扎狮要两个人”留下，亲手架住狮头——他当年是狮尾。</p></li>
+<li><span class="n">二</span><p><b>真相说开：</b>黄伯道破三年前——采青摔伤、缝七针，队伍散了是因为“没人敢先开口”。这是全片情感地基。</p></li>
+<li><span class="n">三</span><p><b>小满回来：</b>她把旧鼓槌还回来，“鼓我留着，鼓槌给你，点睛那天至少有这个”。</p></li>
+<li><span class="n">四</span><p><b>爷爷的遗憾：</b>狮补好了，眼睛空着，黄伯按住阿醒的手——“眼睛不能我点，你自己点，等你想明白为什么非得举它不可”。</p></li>
+</ul>
+<div class="closing">
+<div><h4>结尾</h4><p>狮补好了，眼睛还差一个人去点，引出第三集《合起来》。</p></div>
+<div><h4>声音 · 半拍鼓</h4><p>前半缺席，阿喆小满回来时各带回“半拍鼓”，结尾仍差一记没合上——合上留给第三集。</p></div>
+</div>
+</section>
+
+<div class="about">
+<div><h4>关于这部作品</h4><p style="color:#17171a;font-size:16px">《一只狮的归来》是岩坎恩的 AIGC 视频毕业设计，以传统醒狮文化为主题，独立完成从选题策划、脚本撰写、分镜设计、提示词工程到成片剪辑的全流程。</p><p style="margin-top:8px">运用 ChatGPT 进行脚本创作与 Prompt 优化，Seedance、MiniMax H3 完成文生图、图生视频，剪映完成剪辑、配音、配乐、字幕与后期合成。</p></div>
+<div><h4>创作信息</h4><dl>
+<div><dt>作品类型</dt><dd>AIGC 短剧</dd></div>
+<div><dt>本页展示</dt><dd>第一、二集</dd></div>
+<div><dt>第一集</dt><dd>《举不动》· 3 分 11 秒</dd></div>
+<div><dt>第二集</dt><dd>《补得回》· 3 分 31 秒</dd></div>
+<div><dt>题材</dt><dd>醒狮文化</dd></div>
+<div><dt>制作</dt><dd>岩坎恩 · 独立负责</dd></div>
+</dl></div>
+</div>
+<footer><span>岩坎恩 · 东莞职业技术学院 传播与策划 · 2027 届</span><span>AIGC 作品集《一只狮的归来》</span></footer>
+</div>
+<script>
+document.querySelectorAll('video').forEach(function(v){ v.addEventListener('play', function(){ document.querySelectorAll('video').forEach(function(o){ if(o!==v) o.pause(); }); }); });
+</script>
 </body>
 </html>
